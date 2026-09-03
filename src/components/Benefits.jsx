@@ -84,8 +84,6 @@ export function Benefits() {
                       x='1'
                       y='1'
                       rx='15'
-                      width='calc(100% - 2px)'
-                      height='calc(100% - 2px)'
                       fill='none'
                       stroke='#FFC900'
                       strokeWidth='1.5'
@@ -93,7 +91,11 @@ export function Benefits() {
                       pathLength='100'
                       strokeDasharray='16 84'
                       className='opacity-70 [filter:drop-shadow(0_0_3px_rgba(255,201,0,0.65))]'
-                      style={{ animation: `card-beam 5s linear ${i * -1.2}s infinite` }}
+                      style={{
+                        width: 'calc(100% - 2px)',
+                        height: 'calc(100% - 2px)',
+                        animation: `card-beam 5s linear ${i * -1.2}s infinite`,
+                      }}
                     />
                   </svg>
                 )}
