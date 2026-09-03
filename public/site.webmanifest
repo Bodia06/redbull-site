@@ -1,0 +1,17 @@
+{
+  "name": "Red Bull — Твоя енергія без меж",
+  "short_name": "Red Bull",
+  "description": "Red Bull — енергетичний напій: склад, смаки, атлети та календар подій екстремального спорту.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Barlow Semi Condensed', system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Anton', 'Barlow Semi Condensed', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+button,
+[role='button'] {
+  cursor: pointer;
+}
+
+body {
+  margin: 0;
+  background: #05060f;
+  color: #f4f5fb;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes clash-bull-l {
+  0% {
+    opacity: 0;
+    transform: translateX(-340%) scale(0.8);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+  }
+  14% {
+    opacity: 1;
+  }
+  46% {
+    transform: translateX(-8%) scale(1.04);
+    animation-timing-function: cubic-bezier(0.25, 0.9, 0.35, 1);
+  }
+  53% {
+    transform: translateX(2%) scale(1.06);
+  }
+  64% {
+    transform: translateX(-45%) translateY(-6%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-44.5%) translateY(-7%) scale(0.92);
+  }
+}
+
+@keyframes clash-bull-r {
+  0% {
+    opacity: 0;
+    transform: translateX(340%) scale(0.8);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+  }
+  14% {
+    opacity: 1;
+  }
+  46% {
+    transform: translateX(8%) scale(1.04);
+    animation-timing-function: cubic-bezier(0.25, 0.9, 0.35, 1);
+  }
+  53% {
+    transform: translateX(-2%) scale(1.06);
+  }
+  64% {
+    transform: translateX(45%) translateY(-6%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(44.5%) translateY(-7%) scale(0.92);
+  }
+}
+
+@keyframes clash-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes clash-shock {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  6% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.6);
+  }
+}
+
+@keyframes clash-spark {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(0) scale(1);
+  }
+  5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--d, 200px)) scale(0.2);
+  }
+}
+
+@keyframes clash-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-9px, 5px);
+  }
+  40% {
+    transform: translate(8px, -6px);
+  }
+  60% {
+    transform: translate(-6px, -3px);
+  }
+  80% {
+    transform: translate(5px, 5px);
+  }
+}
+
+@keyframes clash-sun {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes clash-streak {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  55% {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes hero-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes card-beam {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes drink-in {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--slide-from, 36px));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drink-out {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--slide-to, -36px));
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  [class*='hero-float'],
+  [class*='hero-glow'],
+  [class*='hero-cue'],
+  [style*='clash-'],
+  [style*='card-beam'],
+  [style*='drink-'],
+  .clash-stage * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .clash-bull-l > div {
+    transform: translateX(-44.5%) translateY(-7%) scale(0.92) !important;
+    opacity: 1 !important;
+  }
+  .clash-bull-r > div {
+    transform: translateX(44.5%) translateY(-7%) scale(0.92) !important;
+    opacity: 1 !important;
+  }
+  .clash-sun {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+  }
+}
