@@ -9,60 +9,63 @@ import {
   Sparkles,
   Waves,
   Wind,
-  Zap,
+  Zap
 } from 'lucide-react'
 
 import { unsplashPhoto } from '@/utils/images'
-import { InstagramGlyph, TiktokGlyph, YoutubeGlyph } from '@/components/ui/SocialGlyphs'
+import {
+  InstagramGlyph,
+  TiktokGlyph,
+  YoutubeGlyph
+} from '@/components/ui/SocialGlyphs'
 
 export const siteNav = [
   { label: 'Головна', href: '#home' },
   { label: 'Енергетики', href: '#drinks' },
   { label: 'Спортсмени', href: '#athletes' },
   { label: 'Івенти', href: '#events' },
-  { label: 'Медіа', href: '#media' },
+  { label: 'Медіа', href: '#media' }
 ]
 
 export const footerMore = [
   { label: 'Обрати смак', href: '#drinks' },
   { label: 'Календар подій', href: '#events' },
   { label: 'Наша команда', href: '#athletes' },
-  { label: 'Red Bull TV', href: '#media' },
+  { label: 'Red Bull TV', href: '#media' }
 ]
 
 export const footerSocials = [
   { name: 'YouTube', Icon: YoutubeGlyph },
-  { name: 'Instagram', Icon: InstagramGlyph },
-  { name: 'TikTok', Icon: TiktokGlyph },
+  { name: 'Instagram', Icon: InstagramGlyph }
 ]
 
 export const heroStats = [
   { num: '80', unit: 'мг', label: 'кофеїну', Icon: Zap },
   { num: 'Таурин', unit: '', label: '+ вітаміни', Icon: Atom },
-  { num: '250', unit: 'мл', label: 'у банці', Icon: Package },
+  { num: '250', unit: 'мл', label: 'у банці', Icon: Package }
 ]
 
 export const benefitsItems = [
   {
     Icon: Zap,
     title: 'Кофеїн',
-    text: '80 мг на банку — приблизно як філіжанка кави. Бадьорить, не викликаючи нервозності.',
+    text: '80 мг на банку — приблизно як філіжанка кави. Бадьорить, не викликаючи нервозності.'
   },
   {
     Icon: Atom,
     title: 'Таурин',
-    text: 'Амінокислота, що природно міститься в організмі й активно витрачається під навантаженням.',
+    text: 'Амінокислота, що природно міститься в організмі й активно витрачається під навантаженням.'
   },
   {
     Icon: Sparkles,
     title: 'Вітаміни B',
-    text: 'Ніацин, B6, B12 та пантотенова кислота — підтримують обмін речовин і знижують втому.',
+    text: 'Ніацин, B6, B12 та пантотенова кислота — підтримують обмін речовин і знижують втому.'
   },
   {
     Icon: MountainSnow,
     title: 'Альпійська вода',
-    text: 'В основі напою — чиста джерельна вода з Альп. Без штучних барвників.',
-  },
+    text: 'В основі напою — чиста джерельна вода з Альп. Без штучних барвників.'
+  }
 ]
 
 export const flavorsData = [
@@ -72,7 +75,7 @@ export const flavorsData = [
     note: 'Той самий смак, з яким усе почалося. Універсальний заряд на щодень.',
     color: '#12276b',
     glow: '#3b5bd9',
-    sugarfree: false,
+    sugarfree: false
   },
   {
     name: 'Sugarfree',
@@ -80,7 +83,7 @@ export const flavorsData = [
     note: 'Повна формула Red Bull — без цукру та калорій.',
     color: '#0f4c81',
     glow: '#38bdf8',
-    sugarfree: true,
+    sugarfree: true
   },
   {
     name: 'Tropical',
@@ -88,7 +91,7 @@ export const flavorsData = [
     note: 'Соковитий мікс тропічних фруктів і цитрусу.',
     color: '#c98a00',
     glow: '#fbbf24',
-    sugarfree: false,
+    sugarfree: false
   },
   {
     name: 'Watermelon',
@@ -96,7 +99,7 @@ export const flavorsData = [
     note: 'Свіжий, солодкий смак стиглого кавуна.',
     color: '#b11235',
     glow: '#fb7185',
-    sugarfree: false,
+    sugarfree: false
   },
   {
     name: 'Blueberry',
@@ -104,7 +107,7 @@ export const flavorsData = [
     note: 'Насичена лісова чорниця з легкою кислинкою.',
     color: '#4338ca',
     glow: '#818cf8',
-    sugarfree: false,
+    sugarfree: false
   },
   {
     name: 'Peach',
@@ -112,8 +115,8 @@ export const flavorsData = [
     note: 'Ніжний нектар стиглого персика.',
     color: '#d94f6b',
     glow: '#fda4af',
-    sugarfree: true,
-  },
+    sugarfree: true
+  }
 ]
 
 export const athletesData = [
@@ -125,11 +128,11 @@ export const athletesData = [
     line: 'Три титули чемпіона світу й найшвидше коло сезону.',
     stats: [
       { v: '3', k: 'Титули світу' },
-      { v: '41', k: 'Перемог у Гран-прі' },
+      { v: '41', k: 'Перемог у Гран-прі' }
     ],
     color: '#3b5bd9',
     Icon: Gauge,
-    photo: unsplashPhoto('photo-1552255472-3330e5928013'),
+    photo: unsplashPhoto('photo-1552255472-3330e5928013')
   },
   {
     name: 'Мія Ковач',
@@ -139,11 +142,11 @@ export const athletesData = [
     line: '27 метрів вільного падіння — і чистий вхід у воду.',
     stats: [
       { v: '27', unit: 'м', k: 'Висота стрибка' },
-      { v: '9.2', k: 'Оцінка суддів' },
+      { v: '9.2', k: 'Оцінка суддів' }
     ],
     color: '#38bdf8',
     Icon: Waves,
-    photo: unsplashPhoto('photo-1600965962361-9035dbfd1c50'),
+    photo: unsplashPhoto('photo-1600965962361-9035dbfd1c50')
   },
   {
     name: 'Тобі Рейн',
@@ -153,11 +156,11 @@ export const athletesData = [
     line: 'Перший дабл-бекфліп в історії Red Bull Rampage.',
     stats: [
       { v: '22', unit: 'м', k: 'Найбільший дроп' },
-      { v: '2', k: 'Титули Rampage' },
+      { v: '2', k: 'Титули Rampage' }
     ],
     color: '#E60028',
     Icon: Bike,
-    photo: unsplashPhoto('photo-1533107862482-0e6974b06ec4'),
+    photo: unsplashPhoto('photo-1533107862482-0e6974b06ec4')
   },
   {
     name: 'Кай Морі',
@@ -167,11 +170,11 @@ export const athletesData = [
     line: 'Проліт крізь гірську ущелину на 250 км/год.',
     stats: [
       { v: '250', unit: 'км/год', k: 'Макс. швидкість' },
-      { v: '900+', k: 'Стрибків' },
+      { v: '900+', k: 'Стрибків' }
     ],
     color: '#FFC900',
     Icon: Wind,
-    photo: unsplashPhoto('photo-1659221876406-31a3746f41b9'),
+    photo: unsplashPhoto('photo-1659221876406-31a3746f41b9')
   },
   {
     name: 'Ерік Даль',
@@ -181,11 +184,11 @@ export const athletesData = [
     line: 'Золото в біг-ейрі: потрійний корк 1620°.',
     stats: [
       { v: '1620°', k: 'Обертання' },
-      { v: '12', k: 'Нагород Кубка світу' },
+      { v: '12', k: 'Нагород Кубка світу' }
     ],
     color: '#7dd3fc',
     Icon: Snowflake,
-    photo: unsplashPhoto('photo-1516351950028-b976f7373d70'),
+    photo: unsplashPhoto('photo-1516351950028-b976f7373d70')
   },
   {
     name: 'Ліна Феррі',
@@ -195,18 +198,18 @@ export const athletesData = [
     line: 'Маршрут 8c+ соло за чотири години, без страховки.',
     stats: [
       { v: '8c+', k: 'Складність' },
-      { v: '40', k: 'Пройдено маршрутів' },
+      { v: '40', k: 'Пройдено маршрутів' }
     ],
     color: '#fb923c',
     Icon: Mountain,
-    photo: unsplashPhoto('photo-1520156557489-31c63271fcd4'),
-  },
+    photo: unsplashPhoto('photo-1520156557489-31c63271fcd4')
+  }
 ]
 
 export const athleteHighlights = [
   { num: '1000+', label: 'атлетів' },
   { num: '70', label: 'країн' },
-  { num: '40', label: 'дисциплін' },
+  { num: '40', label: 'дисциплін' }
 ]
 
 export const eventsData = [
@@ -220,8 +223,8 @@ export const eventsData = [
     photo: unsplashPhoto('photo-1754547035807-b2fbddd04e09', {
       w: 1200,
       h: 760,
-      crop: 'entropy',
-    }),
+      crop: 'entropy'
+    })
   },
   {
     name: 'Red Bull Cliff Diving',
@@ -233,7 +236,7 @@ export const eventsData = [
     about:
       'Сім найкращих хай-дайверів світу стрибають з 27-метрової платформи в Адріатику. Півтори секунди польоту, швидкість до 85 км/год і вхід у воду руками вперед.',
     format: 'Кваліфікація + 4 раунди фіналу',
-    broadcast: 'Red Bull TV · 15:00 CET',
+    broadcast: 'Red Bull TV · 15:00 CET'
   },
   {
     name: 'Red Bull Hardline',
@@ -245,7 +248,7 @@ export const eventsData = [
     about:
       'Найжорсткіша траса даунхілу планети: 10-метрові дропи, кам’янисті road-gap і road-jump, які підкорили одиниці. Один заїзд — усе або нічого.',
     format: 'Тренування · кваліфікація · фінал',
-    broadcast: 'Red Bull TV · 13:00 GMT',
+    broadcast: 'Red Bull TV · 13:00 GMT'
   },
   {
     name: 'Red Bull Crashed Ice',
@@ -257,8 +260,8 @@ export const eventsData = [
     about:
       'Четверо райдерів одночасно летять крижаною трасою з трампліном, віражами й перепадом висот 40 метрів. Контактна гонка на швидкості до 80 км/год.',
     format: 'Час-квал · 1/8 · 1/4 · півфінали · фінал',
-    broadcast: 'Red Bull TV · 19:00 CET',
-  },
+    broadcast: 'Red Bull TV · 19:00 CET'
+  }
 ]
 
 export const mediaFeatured = {
@@ -270,8 +273,8 @@ export const mediaFeatured = {
   photo: unsplashPhoto('photo-1533107862482-0e6974b06ec4', {
     w: 1280,
     h: 720,
-    crop: 'entropy',
-  }),
+    crop: 'entropy'
+  })
 }
 
 export const mediaClips = [
@@ -284,8 +287,8 @@ export const mediaClips = [
     photo: unsplashPhoto('photo-1659221876406-31a3746f41b9', {
       w: 480,
       h: 270,
-      crop: 'entropy',
-    }),
+      crop: 'entropy'
+    })
   },
   {
     title: 'Корк 1620° сповільнено',
@@ -296,8 +299,8 @@ export const mediaClips = [
     photo: unsplashPhoto('photo-1516351950028-b976f7373d70', {
       w: 480,
       h: 270,
-      crop: 'entropy',
-    }),
+      crop: 'entropy'
+    })
   },
   {
     title: 'Стрибок з 27 метрів',
@@ -308,12 +311,20 @@ export const mediaClips = [
     photo: unsplashPhoto('photo-1600965962361-9035dbfd1c50', {
       w: 480,
       h: 270,
-      crop: 'entropy',
-    }),
-  },
+      crop: 'entropy'
+    })
+  }
 ]
 
 export const mediaSocials = [
-  { handle: '@redbull', href: '#media', Icon: YoutubeGlyph },
-  { handle: '@redbull', href: '#media', Icon: InstagramGlyph },
+  {
+    handle: '@redbull',
+    href: 'https://www.youtube.com/@redbull',
+    Icon: YoutubeGlyph
+  },
+  {
+    handle: '@redbull',
+    href: 'https://www.instagram.com/redbull/',
+    Icon: InstagramGlyph
+  }
 ]
