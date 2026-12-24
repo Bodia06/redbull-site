@@ -4,14 +4,11 @@ import { ArrowRight } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { clamp01 } from '@/utils/clamp'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
-import { DAY_MS } from '@/constants/constants'
 import { useI18n } from '@/i18n/I18nContext'
 import { useContent } from '@/i18n/useContent'
 import { Reveal } from './Reveal'
 import { FeaturedEvent } from './ui/FeaturedEvent'
 import { EventItem } from './ui/EventItem'
-
-const START = Date.now()
 
 export function Events() {
   const { t } = useI18n()
@@ -20,7 +17,7 @@ export function Events() {
     () =>
       eventsData.map((e) => ({
         ...e,
-        date: new Date(START + e.inDays * DAY_MS)
+        date: new Date(e.date)
       })),
     [eventsData],
   )

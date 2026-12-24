@@ -1,13 +1,15 @@
 import { ArrowRight, Check } from 'lucide-react'
 
 import { useI18n } from '@/i18n/I18nContext'
+import { DrinkCan } from './DrinkCan'
 
 export function DrinkSlide({ flavor: f }) {
 	const { t } = useI18n()
 
 	return (
 		<div className='mx-auto grid max-w-md grid-cols-1 items-center gap-8 sm:max-w-lg md:max-w-3xl md:grid-cols-2 md:gap-10 lg:gap-14'>
-			<div className='flex min-w-0 flex-col items-center gap-3 text-center md:items-start md:text-left'>
+			<div className='flex min-w-0 flex-col items-center gap-3 text-center'>
+				<DrinkCan flavor={f} className='mb-3 h-56 w-auto sm:h-64 md:h-72' />
 				<span className='font-sans text-[10px] font-bold uppercase tracking-[0.5em] text-white/40 sm:text-[11px]'>
 					Red Bull
 				</span>

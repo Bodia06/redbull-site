@@ -72,7 +72,9 @@ export function Media() {
         <div className='mt-10 grid gap-4 sm:mt-14 lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-6'>
           <Reveal variant='scale'>
             <a
-              href='#media'
+              href={mediaFeatured.href}
+              target='_blank'
+              rel='noopener noreferrer'
               aria-label={t.media.watch(mediaFeatured.title)}
               className='group relative block overflow-hidden rounded-2xl border border-white/10 bg-[#0a0d24]'
             >
@@ -126,7 +128,9 @@ export function Media() {
               {mediaClips.map((c) => (
                 <li key={c.title}>
                   <a
-                    href='#media'
+                    href={c.href}
+                    target='_blank'
+                    rel='noopener noreferrer'
                     className='group flex items-center gap-3 p-2.5 transition-colors hover:bg-white/[0.04] sm:p-3'
                   >
                     <span className='relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg sm:w-32'>
@@ -165,7 +169,9 @@ export function Media() {
               ))}
             </ul>
             <a
-              href='#media'
+              href='https://www.youtube.com/@redbull'
+              target='_blank'
+              rel='noopener noreferrer'
               className='block border-t border-white/10 px-4 py-3 text-center font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC900] transition-colors hover:bg-white/[0.04] hover:text-white'
             >
               {t.media.all}

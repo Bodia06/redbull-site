@@ -224,7 +224,7 @@ export default {
     },
     clips: [
       { title: 'Flight over the fjord', tag: 'Wingsuit', views: '1.1M' },
-      { title: 'Cork 1620° in slow motion', tag: 'Snowboarding', views: '860K' },
+      { title: 'Big air in New York', tag: 'Snowboarding', views: '860K' },
       { title: 'A 27-meter dive', tag: 'Cliff diving', views: '2.3M' }
     ]
   },

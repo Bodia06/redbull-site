@@ -28,8 +28,16 @@ export const siteNavBase = [
 ]
 
 export const footerSocials = [
-  { name: 'YouTube', Icon: YoutubeGlyph },
-  { name: 'Instagram', Icon: InstagramGlyph }
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@redbull',
+    Icon: YoutubeGlyph
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/redbull/',
+    Icon: InstagramGlyph
+  }
 ]
 
 export const heroStatsBase = [{ Icon: Zap }, { Icon: Atom }, { Icon: Package }]
@@ -93,7 +101,7 @@ export const eventsBase = [
   {
     name: 'Red Bull Rampage',
     flag: '🇺🇸',
-    inDays: 16,
+    date: '2027-01-09T10:00:00-07:00',
     color: '#E60028',
     photo: unsplashPhoto('photo-1754547035807-b2fbddd04e09', {
       w: 1200,
@@ -104,27 +112,28 @@ export const eventsBase = [
   {
     name: 'Red Bull Cliff Diving',
     flag: '🇮🇹',
-    inDays: 33,
+    date: '2027-01-26T15:00:00+01:00',
     color: '#38bdf8',
     broadcast: 'Red Bull TV · 15:00 CET'
   },
   {
     name: 'Red Bull Hardline',
     flag: '🇬🇧',
-    inDays: 54,
+    date: '2027-02-16T13:00:00+00:00',
     color: '#3b5bd9',
     broadcast: 'Red Bull TV · 13:00 GMT'
   },
   {
     name: 'Red Bull Crashed Ice',
     flag: '🇸🇪',
-    inDays: 78,
+    date: '2027-03-12T19:00:00+01:00',
     color: '#7dd3fc',
     broadcast: 'Red Bull TV · 19:00 CET'
   }
 ]
 
 export const mediaFeaturedBase = {
+  href: 'https://www.youtube.com/watch?v=fVYbmBS8ws4',
   duration: '12:04',
   color: '#E60028',
   photo: unsplashPhoto('photo-1533107862482-0e6974b06ec4', {
@@ -136,6 +145,7 @@ export const mediaFeaturedBase = {
 
 export const mediaClipsBase = [
   {
+    href: 'https://www.youtube.com/watch?v=ZjcPLugZ_vc',
     duration: '3:41',
     color: '#FFC900',
     photo: unsplashPhoto('photo-1659221876406-31a3746f41b9', {
@@ -145,6 +155,7 @@ export const mediaClipsBase = [
     })
   },
   {
+    href: 'https://www.youtube.com/watch?v=gW6LO-uKFqg',
     duration: '2:15',
     color: '#7dd3fc',
     photo: unsplashPhoto('photo-1516351950028-b976f7373d70', {
@@ -154,6 +165,7 @@ export const mediaClipsBase = [
     })
   },
   {
+    href: 'https://www.youtube.com/watch?v=ol1fT7mNSiY',
     duration: '1:58',
     color: '#38bdf8',
     photo: unsplashPhoto('photo-1600965962361-9035dbfd1c50', {

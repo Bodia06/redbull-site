@@ -37,7 +37,9 @@ export function Footer() {
               {footerSocials.map((s) => (
                 <a
                   key={s.name}
-                  href='#media'
+                  href={s.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
                   aria-label={s.name}
                   className='grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-[#FFC900]/60 hover:bg-white/5 hover:text-[#FFC900]'
                 >

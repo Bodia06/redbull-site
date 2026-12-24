@@ -129,7 +129,7 @@ export default {
         country: 'Kanada',
         line: 'Pierwszy podwójny backflip w historii Red Bull Rampage.',
         stats: [
-          { v: '22', unit: 'm', k: 'Największy dropp' },
+          { v: '22', unit: 'm', k: 'Największy drop' },
           { v: '2', k: 'Tytuły Rampage' }
         ]
       },
@@ -224,7 +224,7 @@ export default {
     },
     clips: [
       { title: 'Lot nad fiordem', tag: 'Wingsuit', views: '1,1 mln' },
-      { title: 'Cork 1620° w zwolnionym tempie', tag: 'Snowboard', views: '860 tys.' },
+      { title: 'Big air w Nowym Jorku', tag: 'Snowboard', views: '860 tys.' },
       { title: 'Skok z 27 metrów', tag: 'Skoki z klifów', views: '2,3 mln' }
     ]
   },

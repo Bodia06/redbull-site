@@ -11,6 +11,20 @@
   color-scheme: dark;
 }
 
+/* Anton has no Cyrillic glyphs, so Ukrainian uses Oswald for display text */
+:root:lang(uk) {
+  --font-display: 'Oswald', 'Barlow Semi Condensed', system-ui, sans-serif;
+}
+
+:lang(uk) .font-display {
+  font-weight: 700;
+}
+
+/* Extra room for the marks above Й and Ї */
+:lang(uk) :is(h1, h2, h3).font-display {
+  line-height: 1.1;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
