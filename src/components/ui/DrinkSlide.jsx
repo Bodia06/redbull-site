@@ -1,6 +1,10 @@
 import { ArrowRight, Check } from 'lucide-react'
 
+import { useI18n } from '@/i18n/I18nContext'
+
 export function DrinkSlide({ flavor: f }) {
+	const { t } = useI18n()
+
 	return (
 		<div className='mx-auto grid max-w-md grid-cols-1 items-center gap-8 sm:max-w-lg md:max-w-3xl md:grid-cols-2 md:gap-10 lg:gap-14'>
 			<div className='flex min-w-0 flex-col items-center gap-3 text-center md:items-start md:text-left'>
@@ -34,14 +38,14 @@ export function DrinkSlide({ flavor: f }) {
 							className='h-3.5 w-3.5 shrink-0 text-[#FFC900]'
 							strokeWidth={3}
 						/>
-						80 мг кофеїну
+						{t.drinks.caffeine}
 					</span>
 					<span className='inline-flex items-center gap-1.5 whitespace-nowrap font-sans text-xs font-semibold uppercase tracking-wide text-white/70'>
 						<Check
 							className='h-3.5 w-3.5 shrink-0 text-[#FFC900]'
 							strokeWidth={3}
 						/>
-						{f.sugarfree ? '0 цукру' : 'Таурин + вітаміни B'}
+						{f.sugarfree ? t.drinks.sugarfree : t.drinks.tauVit}
 					</span>
 				</div>
 
@@ -49,7 +53,7 @@ export function DrinkSlide({ flavor: f }) {
 					href='https://www.redbull.com'
 					className='group mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#FFC900] px-6 py-3 font-sans text-sm font-bold uppercase tracking-[0.12em] text-[#0a1240] transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:px-7 sm:py-3.5'
 				>
-					Купити {f.name}
+					{t.drinks.buy(f.name)}
 					<ArrowRight className='h-4 w-4 transition-transform duration-200 group-hover:translate-x-1' />
 				</a>
 			</div>

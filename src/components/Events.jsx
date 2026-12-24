@@ -1,20 +1,30 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
 import { cn } from '@/utils/cn'
 import { clamp01 } from '@/utils/clamp'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { DAY_MS } from '@/constants/constants'
-import { eventsData } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { Reveal } from './Reveal'
 import { FeaturedEvent } from './ui/FeaturedEvent'
 import { EventItem } from './ui/EventItem'
 
 const START = Date.now()
 
-const events = eventsData.map((e) => ({ ...e, date: new Date(START + e.inDays * DAY_MS) }))
-
 export function Events() {
+  const { t } = useI18n()
+  const { events: eventsData } = useContent()
+  const events = useMemo(
+    () =>
+      eventsData.map((e) => ({
+        ...e,
+        date: new Date(START + e.inDays * DAY_MS)
+      })),
+    [eventsData],
+  )
+
   const [ref, p] = useScrollProgress(0.26)
   const line = clamp01((p - 0.02) / 0.22)
 
@@ -42,12 +52,12 @@ export function Events() {
             className='flex items-center justify-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.35em] text-white/60 sm:text-xs'
           >
             <span className='h-px w-6 bg-gradient-to-r from-transparent to-[#FFC900] sm:w-8' />
-            Календар
+            {t.events.eyebrow}
             <span className='h-px w-6 bg-gradient-to-l from-transparent to-[#FFC900] sm:w-8' />
           </Reveal>
 
           <h2 className='mt-5 font-display text-[clamp(2rem,7vw,4rem)] uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:mt-6'>
-            {['Наступна', 'зупинка'].map((word, i, arr) => (
+            {t.events.title.map((word, i, arr) => (
               <Reveal
                 as='span'
                 key={word}
@@ -56,7 +66,7 @@ export function Events() {
                 className={cn(
                   'inline-block',
                   i < arr.length - 1 && 'mr-[0.28em]',
-                  word === 'зупинка' && 'text-[#FFC900]',
+                  i === arr.length - 1 && 'text-[#FFC900]',
                 )}
               >
                 {word}
@@ -69,8 +79,7 @@ export function Events() {
             delay={420}
             className='mx-auto mt-4 max-w-md text-pretty font-body text-[15px] leading-relaxed text-white/75 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:mt-5 sm:max-w-xl sm:text-lg'
           >
-            Тур Red Bull не зупиняється. Обери подію, познач у календарі — і будь
-            там, де твориться історія.
+            {t.events.text}
           </Reveal>
         </div>
 
@@ -95,7 +104,7 @@ export function Events() {
             href='#athletes'
             className='group inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.16em] text-[#FFC900] transition-colors hover:text-white'
           >
-            Хто виступатиме
+            {t.events.whoPerforms}
             <ArrowRight className='h-4 w-4 transition-transform duration-200 group-hover:translate-x-1' />
           </a>
         </Reveal>

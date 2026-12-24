@@ -1,13 +1,15 @@
+import { useI18n } from '@/i18n/I18nContext'
+
 export function AthleteCard({ a, flipped, onToggle }) {
+  const { t } = useI18n()
+
   return (
     <div
       className='aspect-[4/5] w-full cursor-pointer select-none [perspective:1200px]'
       role='button'
       tabIndex={0}
       aria-pressed={flipped}
-      aria-label={`${a.name}, ${a.discipline}. Натисніть, щоб ${
-        flipped ? 'згорнути' : 'відкрити'
-      } деталі`}
+      aria-label={t.athletes.aria(a.name, a.discipline, flipped)}
       onClick={onToggle}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

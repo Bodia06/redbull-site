@@ -4,10 +4,14 @@ import { cn } from '@/utils/cn'
 import { clamp01 } from '@/utils/clamp'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { useParallax } from '@/hooks/useParallax'
-import { mediaClips, mediaFeatured, mediaSocials } from '@/data/data'
+import { mediaSocials } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { Reveal } from './Reveal'
 
 export function Media() {
+  const { t } = useI18n()
+  const { mediaClips, mediaFeatured } = useContent()
   const [ref, p] = useScrollProgress(0.26)
   const featRef = useParallax(0.055, 30)
   const line = clamp01((p - 0.02) / 0.22)
@@ -34,12 +38,12 @@ export function Media() {
             className='flex items-center justify-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.35em] text-white/60 sm:text-xs'
           >
             <span className='h-px w-6 bg-gradient-to-r from-transparent to-[#FFC900] sm:w-8' />
-            Медіа
+            {t.media.eyebrow}
             <span className='h-px w-6 bg-gradient-to-l from-transparent to-[#FFC900] sm:w-8' />
           </Reveal>
 
           <h2 className='mt-5 font-display text-[clamp(2rem,7vw,4rem)] uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:mt-6'>
-            {['Дивись,', 'як', 'це', 'було'].map((word, i, arr) => (
+            {t.media.title.map((word, i, arr) => (
               <Reveal
                 as='span'
                 key={word}
@@ -48,7 +52,7 @@ export function Media() {
                 className={cn(
                   'inline-block',
                   i < arr.length - 1 && 'mr-[0.28em]',
-                  word === 'було' && 'text-[#FFC900]',
+                  i === arr.length - 1 && 'text-[#FFC900]',
                 )}
               >
                 {word}
@@ -61,8 +65,7 @@ export function Media() {
             delay={420}
             className='mx-auto mt-4 max-w-md text-pretty font-body text-[15px] leading-relaxed text-white/75 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:mt-5 sm:max-w-xl sm:text-lg'
           >
-            Найгарячіші моменти туру — заїзди, стрибки й падіння, які варто
-            переглянути ще раз.
+            {t.media.text}
           </Reveal>
         </div>
 
@@ -70,14 +73,14 @@ export function Media() {
           <Reveal variant='scale'>
             <a
               href='#media'
-              aria-label={`Дивитись: ${mediaFeatured.title}`}
+              aria-label={t.media.watch(mediaFeatured.title)}
               className='group relative block overflow-hidden rounded-2xl border border-white/10 bg-[#0a0d24]'
             >
               <div className='relative aspect-video'>
                 <div ref={featRef} className='absolute inset-0'>
                   <img
                     src={mediaFeatured.photo}
-                    alt={`${mediaFeatured.title} — відео ${mediaFeatured.tag}`}
+                    alt={t.media.videoAlt(mediaFeatured.title, mediaFeatured.tag)}
                     loading='lazy'
                     className='h-full w-full scale-[1.2] object-cover transition-transform duration-500 group-hover:scale-[1.24]'
                   />
@@ -117,7 +120,7 @@ export function Media() {
 
           <Reveal delay={120} className='overflow-hidden rounded-2xl border border-white/10 bg-[#0a0d24]/60'>
             <p className='border-b border-white/10 px-4 py-3 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-white/50'>
-              Ще з туру
+              {t.media.more}
             </p>
             <ul className='divide-y divide-white/[0.07]'>
               {mediaClips.map((c) => (
@@ -129,7 +132,7 @@ export function Media() {
                     <span className='relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg sm:w-32'>
                       <img
                         src={c.photo}
-                        alt={`${c.title} — відео ${c.tag}`}
+                        alt={t.media.videoAlt(c.title, c.tag)}
                         loading='lazy'
                         className='absolute inset-0 h-full w-full object-cover object-[center_35%]'
                       />
@@ -165,7 +168,7 @@ export function Media() {
               href='#media'
               className='block border-t border-white/10 px-4 py-3 text-center font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC900] transition-colors hover:bg-white/[0.04] hover:text-white'
             >
-              Усі відео на Red Bull TV
+              {t.media.all}
             </a>
           </Reveal>
         </div>
@@ -176,10 +179,10 @@ export function Media() {
         >
           <div>
             <p className='font-sans text-sm font-bold uppercase tracking-[0.12em] text-white'>
-              Не пропусти жодного кадру
+              {t.media.ctaTitle}
             </p>
             <p className='mt-1 font-sans text-xs text-white/55'>
-              Нове відео щотижня — підпишись, щоб бачити першим
+              {t.media.ctaText}
             </p>
           </div>
           <div className='flex shrink-0 items-center gap-3'>

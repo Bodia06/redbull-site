@@ -1,9 +1,13 @@
 import { ArrowUp } from 'lucide-react'
 
-import { footerMore, footerSocials, siteNav } from '@/data/data'
+import { footerSocials } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { FooterLink } from './ui/FooterLink'
 
 export function Footer() {
+  const { t } = useI18n()
+  const { footerMore, siteNav } = useContent()
   const year = new Date().getFullYear()
 
   return (
@@ -27,8 +31,7 @@ export function Footer() {
               <span className='text-[#FFC900]'>BULL</span>
             </a>
             <p className='mt-4 max-w-xs font-body text-sm leading-relaxed text-white/55'>
-              Крила для кожного, хто рухається вперед. Заряд для спорту, навчання
-              й життя на повній.
+              {t.footer.about}
             </p>
             <div className='mt-6 flex gap-2.5'>
               {footerSocials.map((s) => (
@@ -44,9 +47,9 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label='Розділи сайту'>
+          <nav aria-label={t.footer.sectionsLabel}>
             <p className='font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-white/40'>
-              Розділи
+              {t.footer.sections}
             </p>
             <ul className='mt-4 space-y-2.5'>
               {siteNav.map((l) => (
@@ -55,9 +58,9 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label='Швидкі посилання'>
+          <nav aria-label={t.footer.moreLabel}>
             <p className='font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-white/40'>
-              Ще
+              {t.footer.more}
             </p>
             <ul className='mt-4 space-y-2.5'>
               {footerMore.map((l) => (
@@ -69,13 +72,13 @@ export function Footer() {
 
         <div className='mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between'>
           <p className='text-center font-sans text-[11px] uppercase tracking-[0.14em] text-white/35 sm:text-left'>
-            © {year} Red Bull · Концепт лендингу · Не є офіційним сайтом
+            © {year} Red Bull · {t.footer.legal}
           </p>
           <a
             href='#home'
             className='group inline-flex items-center justify-center gap-1.5 self-center rounded-full border border-white/15 px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-white/70 transition-colors hover:border-[#FFC900]/60 hover:text-white sm:self-auto'
           >
-            Нагору
+            {t.footer.top}
             <ArrowUp className='h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5' />
           </a>
         </div>

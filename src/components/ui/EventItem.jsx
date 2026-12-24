@@ -1,9 +1,13 @@
 import { ChevronDown, Play } from 'lucide-react'
 
 import { cn } from '@/utils/cn'
-import { fmtDay, fmtLong, monthOf } from '@/utils/dateFormat'
+import { getDateFormats } from '@/utils/dateFormat'
+import { useI18n } from '@/i18n/I18nContext'
 
 export function EventItem({ e, open, onToggle }) {
+	const { t, lang } = useI18n()
+	const { fmtDay, fmtLong, monthOf } = getDateFormats(lang)
+
 	return (
 		<div
 			className={cn(
@@ -88,9 +92,9 @@ export function EventItem({ e, open, onToggle }) {
 
 							<dl className='mt-4 space-y-2 sm:mt-0 sm:w-52 sm:shrink-0 lg:w-60'>
 								{[
-									['Дата', fmtLong.format(e.date)],
-									['Формат', e.format],
-									['Трансляція', e.broadcast],
+									[t.events.date, fmtLong.format(e.date)],
+									[t.events.format, e.format],
+									[t.events.broadcast, e.broadcast],
 								].map(([k, v]) => (
 									<div key={k}>
 										<dt className='font-sans text-[10px] uppercase tracking-[0.14em] text-white/40'>
@@ -109,14 +113,14 @@ export function EventItem({ e, open, onToggle }) {
 								href='https://www.redbull.com'
 								className='inline-flex items-center gap-1.5 rounded-full bg-[#FFC900] px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#0a1240] transition-transform duration-200 hover:scale-[1.03] active:scale-95'
 							>
-								Купити квитки
+								{t.events.buyTickets}
 							</a>
 							<a
 								href='#media'
 								className='inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:border-white/50'
 							>
 								<Play className='h-3 w-3 fill-current' />
-								Торішні хайлайти
+								{t.events.lastYear}
 							</a>
 						</div>
 					</div>

@@ -4,10 +4,13 @@ import { cn } from '@/utils/cn'
 import { clamp01 } from '@/utils/clamp'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { useInView } from '@/hooks/useInView'
-import { benefitsItems } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { Reveal } from './Reveal'
 
 export function Benefits() {
+  const { t } = useI18n()
+  const { benefitsItems } = useContent()
   const [ref, p] = useScrollProgress(0.26)
   const [gridRef, beams] = useInView()
 
@@ -36,12 +39,12 @@ export function Benefits() {
             className='flex items-center justify-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.35em] text-white/60'
           >
             <span className='h-px w-8 bg-gradient-to-r from-transparent to-[#FFC900]' />
-            Що в банці
+            {t.benefits.eyebrow}
             <span className='h-px w-8 bg-gradient-to-l from-transparent to-[#FFC900]' />
           </Reveal>
 
           <h2 className='mt-6 font-display text-[clamp(2.25rem,6vw,4rem)] uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)]'>
-            {['Формула,', 'що', 'окриляє'].map((word, i) => (
+            {t.benefits.title.map((word, i, arr) => (
               <Reveal
                 as='span'
                 key={word}
@@ -49,11 +52,11 @@ export function Benefits() {
                 distance={26}
                 className={cn(
                   'inline-block',
-                  word === 'окриляє' && 'text-[#FFC900]',
+                  i === arr.length - 1 && 'text-[#FFC900]',
                 )}
               >
                 {word}
-                {i < 2 ? ' ' : ''}
+                {i < arr.length - 1 ? ' ' : ''}
               </Reveal>
             ))}
           </h2>
@@ -63,8 +66,7 @@ export function Benefits() {
             delay={420}
             className='mx-auto mt-5 max-w-xl text-pretty font-body text-base leading-relaxed text-white/75 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg'
           >
-            Кожна банка Red Bull — це вивірений склад, який працює разом: додає
-            енергії, загострює увагу й допомагає витримати темп цілий день.
+            {t.benefits.text}
           </Reveal>
         </div>
 
@@ -73,7 +75,7 @@ export function Benefits() {
           className='mx-auto mt-12 grid max-w-5xl gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4'
         >
           {benefitsItems.map((it, i) => (
-            <Reveal key={it.title} variant='scale' delay={i * 110}>
+            <Reveal key={i} variant='scale' delay={i * 110}>
               <article className='group relative flex h-full flex-col items-center rounded-2xl border border-white/10 bg-[#0a0d24]/80 p-6 text-center transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:bg-[#0a0d24]/90'>
                 {beams && (
                   <svg
@@ -139,14 +141,14 @@ export function Benefits() {
               <span className='font-sans font-bold uppercase tracking-wide text-white'>
                 Red Bull Sugarfree
               </span>{' '}
-              — той самий смак і формула, без цукру та калорій.
+              {t.benefits.sugarfreeNote}
             </p>
           </div>
           <a
             href='#drinks'
             className='font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#FFC900] transition-colors hover:text-white'
           >
-            Усі смаки →
+            {t.benefits.allFlavors}
           </a>
         </Reveal>
       </div>

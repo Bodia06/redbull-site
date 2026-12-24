@@ -2,9 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
 import { cn } from '@/utils/cn'
-import { siteNav } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
+import { LanguageSwitcher } from './ui/LanguageSwitcher'
 
 export function SiteHeader() {
+  const { t } = useI18n()
+  const { siteNav } = useContent()
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -52,7 +56,7 @@ export function SiteHeader() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [siteNav])
 
   useEffect(() => {
     const onScrollEnd = () => {
@@ -101,8 +105,8 @@ export function SiteHeader() {
           <span className='text-[#FFC900]'>BULL</span>
         </a>
 
-        <nav aria-label='Головна навігація' className='relative hidden md:block'>
-          <ul className='flex items-center gap-7 lg:gap-9'>
+        <nav aria-label={t.header.mainNav} className='relative hidden lg:block'>
+          <ul className='flex items-center gap-6 xl:gap-9'>
             {siteNav.map((item, idx) => {
               const isActive = active === idx
               return (
@@ -134,12 +138,14 @@ export function SiteHeader() {
           </ul>
         </nav>
 
+        <LanguageSwitcher className='absolute right-16 top-1/2 z-10 -translate-y-1/2 sm:right-20 lg:right-10' />
+
         <button
           type='button'
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
+          aria-label={open ? t.header.closeMenu : t.header.openMenu}
           aria-expanded={open}
-          className='absolute right-5 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center text-white transition-colors hover:text-[#FFC900] sm:right-9 md:hidden'
+          className='absolute right-5 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center text-white transition-colors hover:text-[#FFC900] sm:right-9 lg:hidden'
         >
           {open ? <X className='h-6 w-6' /> : <Menu className='h-6 w-6' />}
         </button>
@@ -151,7 +157,7 @@ export function SiteHeader() {
           if (e.target === e.currentTarget) setOpen(false)
         }}
         className={cn(
-          'fixed inset-0 z-40 flex flex-col bg-[#05060f] transition-opacity duration-300 md:hidden',
+          'fixed inset-0 z-40 flex flex-col bg-[#05060f] transition-opacity duration-300 lg:hidden',
           open
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0',
@@ -160,7 +166,7 @@ export function SiteHeader() {
         <div className='pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#E60028] via-[#FFC900] to-[#E60028]' />
 
         <nav
-          aria-label='Мобільна навігація'
+          aria-label={t.header.mobileNav}
           className='flex flex-1 flex-col justify-center px-8'
         >
           {siteNav.map((item, idx) => {
@@ -200,7 +206,7 @@ export function SiteHeader() {
               transitionDelay: open ? `${100 + siteNav.length * 55}ms` : '0ms',
             }}
           >
-            Купити
+            {t.header.buy}
             <ArrowRight className='h-4 w-4' />
           </a>
         </nav>

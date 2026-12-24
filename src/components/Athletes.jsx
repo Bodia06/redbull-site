@@ -5,11 +5,15 @@ import { cn } from '@/utils/cn'
 import { clamp01 } from '@/utils/clamp'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { useParallax } from '@/hooks/useParallax'
-import { athleteHighlights, athletesData } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { Reveal } from './Reveal'
 import { AthleteCard } from './ui/AthleteCard'
 
 export function Athletes() {
+  const { t } = useI18n()
+  const { athletes: athletesData } = useContent()
+  const athleteHighlights = t.athletes.highlights
   const [ref, p] = useScrollProgress(0.26)
   const orbRef = useParallax(0.2, 90)
   const line = clamp01((p - 0.02) / 0.22)
@@ -43,12 +47,12 @@ export function Athletes() {
             className='flex items-center justify-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.35em] text-white/60 sm:text-xs'
           >
             <span className='h-px w-6 bg-gradient-to-r from-transparent to-[#FFC900] sm:w-8' />
-            Команда
+            {t.athletes.eyebrow}
             <span className='h-px w-6 bg-gradient-to-l from-transparent to-[#FFC900] sm:w-8' />
           </Reveal>
 
           <h2 className='mt-5 font-display text-[clamp(2rem,7vw,4rem)] uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:mt-6'>
-            {['Ті,', 'хто', 'рухає', 'межі'].map((word, i, arr) => (
+            {t.athletes.title.map((word, i, arr) => (
               <Reveal
                 as='span'
                 key={word}
@@ -57,7 +61,7 @@ export function Athletes() {
                 className={cn(
                   'inline-block',
                   i < arr.length - 1 && 'mr-[0.28em]',
-                  word === 'межі' && 'text-[#FFC900]',
+                  i === arr.length - 1 && 'text-[#FFC900]',
                 )}
               >
                 {word}
@@ -70,15 +74,13 @@ export function Athletes() {
             delay={460}
             className='mx-auto mt-4 max-w-md text-pretty font-body text-[15px] leading-relaxed text-white/75 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:mt-5 sm:max-w-xl sm:text-lg'
           >
-            Red Bull підтримує тих, хто робить неможливе щоденною роботою — від
-            першої траси до світового п&apos;єдесталу. Натисни на картку, щоб
-            дізнатися більше.
+            {t.athletes.text}
           </Reveal>
         </div>
 
         <div className='mx-auto mt-10 grid max-w-md grid-cols-1 gap-4 sm:mt-14 sm:max-w-2xl sm:grid-cols-2 sm:gap-5 lg:mt-16 lg:max-w-5xl lg:grid-cols-3 lg:gap-6'>
           {athletesData.map((a, i) => (
-            <Reveal key={a.name} variant='scale' delay={Math.min(i, 3) * 80}>
+            <Reveal key={i} variant='scale' delay={Math.min(i, 3) * 80}>
               <AthleteCard
                 a={a}
                 flipped={openIndex === i}
@@ -117,7 +119,7 @@ export function Athletes() {
               href='#events'
               className='group flex items-center justify-center gap-2 bg-white/[0.02] px-6 py-4 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC900] transition-colors hover:bg-white/[0.06] hover:text-white sm:shrink-0 sm:px-8 sm:py-0'
             >
-              Календар подій
+              {t.athletes.calendar}
               <ArrowRight className='h-4 w-4 transition-transform duration-200 group-hover:translate-x-1' />
             </a>
           </div>

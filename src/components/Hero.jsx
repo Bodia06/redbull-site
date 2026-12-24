@@ -1,10 +1,14 @@
 import { ArrowRight } from 'lucide-react'
 
 import { HERO_SPARKS } from '@/constants/constants'
-import { heroStats } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { Bull } from './ui/Bull'
 
 export function Hero() {
+  const { t } = useI18n()
+  const { heroStats } = useContent()
+
   return (
     <section
       id='home'
@@ -67,7 +71,7 @@ export function Hero() {
             className='hero-rise font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:text-xs sm:tracking-[0.42em]'
             style={{ animationDelay: '1.45s' }}
           >
-            Energy Drink
+            {t.hero.eyebrow}
           </p>
 
           <h1
@@ -81,15 +85,14 @@ export function Hero() {
             className='hero-rise mt-3 max-w-[16ch] text-balance font-sans text-[clamp(0.95rem,3.6vw,1.6rem)] font-bold uppercase leading-tight tracking-[0.14em] text-white/85 sm:mt-4 sm:max-w-none sm:tracking-[0.28em]'
             style={{ animationDelay: '1.68s' }}
           >
-            Твоя енергія без меж
+            {t.hero.tagline}
           </p>
 
           <p
             className='hero-rise mt-4 max-w-[32ch] text-pretty font-body text-sm leading-relaxed text-white/70 sm:mt-5 sm:max-w-md sm:text-base'
             style={{ animationDelay: '1.8s' }}
           >
-            Один ковток — і день на твоєму боці. Заряд для спорту, навчання та
-            довгих сесій, коли фінішувати треба першим.
+            {t.hero.text}
           </p>
 
           <div
@@ -100,14 +103,14 @@ export function Hero() {
               href='#drinks'
               className='group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFC900] px-6 py-3.5 font-sans text-sm font-bold uppercase tracking-[0.1em] text-[#0a1240] transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:w-auto sm:px-8 sm:tracking-[0.12em]'
             >
-              Купити
+              {t.hero.buy}
               <ArrowRight className='h-4 w-4 transition-transform duration-200 group-hover:translate-x-1' />
             </a>
             <a
               href='#about'
               className='inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-white/25 px-6 py-3.5 font-sans text-sm font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5 sm:w-auto sm:px-8 sm:tracking-[0.12em]'
             >
-              Дізнатись більше
+              {t.hero.more}
             </a>
           </div>
 
@@ -115,9 +118,9 @@ export function Hero() {
             className='hero-rise mt-8 grid w-full max-w-[22rem] grid-cols-3 gap-2 sm:mt-11 sm:max-w-lg sm:gap-3'
             style={{ animationDelay: '2.04s' }}
           >
-            {heroStats.map((s) => (
+            {heroStats.map((s, i) => (
               <div
-                key={s.label}
+                key={i}
                 className='group relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] px-1.5 py-3.5 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.1] sm:px-3 sm:py-4'
               >
                 <span className='pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFC900]/60 to-transparent' />

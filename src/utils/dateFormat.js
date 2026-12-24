@@ -1,13 +1,21 @@
-export const fmtFull = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
+const LOCALES = { uk: 'uk-UA', en: 'en-GB', pl: 'pl-PL' }
+const cache = {}
 
-export const fmtLong = new Intl.DateTimeFormat('uk-UA', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-})
+export function getDateFormats(lang) {
+  if (cache[lang]) return cache[lang]
 
-export const fmtDay = new Intl.DateTimeFormat('uk-UA', { day: '2-digit' })
+  const locale = LOCALES[lang] ?? LOCALES.en
+  const fmtMonth = new Intl.DateTimeFormat(locale, { month: 'short' })
 
-const fmtMonth = new Intl.DateTimeFormat('uk-UA', { month: 'short' })
-
-export const monthOf = (d) => fmtMonth.format(d).replace(/[^\p{L}\p{N}]+$/u, '')
+  cache[lang] = {
+    fmtFull: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }),
+    fmtLong: new Intl.DateTimeFormat(locale, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    }),
+    fmtDay: new Intl.DateTimeFormat(locale, { day: '2-digit' }),
+    monthOf: (d) => fmtMonth.format(d).replace(/[^\p{L}\p{N}]+$/u, '')
+  }
+  return cache[lang]
+}

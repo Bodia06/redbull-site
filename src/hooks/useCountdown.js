@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 
 import { DAY_MS } from '@/constants/constants'
+import { useI18n } from '@/i18n/I18nContext'
 
 export function useCountdown(target, active = true) {
+  const { t } = useI18n()
+  const labels = t.events.countdown
   const [left, setLeft] = useState(() => Math.max(0, target - Date.now()))
 
   useEffect(() => {
@@ -29,10 +32,10 @@ export function useCountdown(target, active = true) {
   return {
     done: left === 0,
     parts: [
-      { v: Math.floor(left / DAY_MS), k: 'днів' },
-      { v: Math.floor((left % DAY_MS) / 3_600_000), k: 'год' },
-      { v: Math.floor((left % 3_600_000) / 60_000), k: 'хв' },
-      { v: Math.floor((left % 60_000) / 1000), k: 'сек' },
+      { v: Math.floor(left / DAY_MS), k: labels[0] },
+      { v: Math.floor((left % DAY_MS) / 3_600_000), k: labels[1] },
+      { v: Math.floor((left % 3_600_000) / 60_000), k: labels[2] },
+      { v: Math.floor((left % 60_000) / 1000), k: labels[3] },
     ],
   }
 }

@@ -3,11 +3,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { cn } from '@/utils/cn'
 import { DRINKS_AUTOPLAY_MS, DRINKS_TRANSITION_MS } from '@/constants/constants'
-import { flavorsData } from '@/data/data'
+import { useI18n } from '@/i18n/I18nContext'
+import { useContent } from '@/i18n/useContent'
 import { Reveal } from './Reveal'
 import { DrinkSlide } from './ui/DrinkSlide'
 
 export function Drinks() {
+  const { t } = useI18n()
+  const { flavors: flavorsData } = useContent()
   const [view, setView] = useState({ cur: 0, prev: null, dir: 1 })
   const [paused, setPaused] = useState(false)
   const [inView, setInView] = useState(false)
@@ -78,7 +81,7 @@ export function Drinks() {
         <Reveal as='p' distance={16} className='mx-auto max-w-2xl text-center'>
           <span className='flex items-center justify-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.35em] text-white/60'>
             <span className='h-px w-8 bg-gradient-to-r from-transparent to-[#FFC900]' />
-            Енергетики
+            {t.drinks.eyebrow}
             <span className='h-px w-8 bg-gradient-to-l from-transparent to-[#FFC900]' />
           </span>
         </Reveal>
@@ -87,15 +90,16 @@ export function Drinks() {
           delay={120}
           className='mx-auto mt-6 max-w-2xl text-center font-display text-[clamp(2.25rem,6vw,4rem)] uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)]'
         >
-          Обери свій <span className='text-[#FFC900]'>заряд</span>
+          {t.drinks.titleLead}{' '}
+          <span className='text-[#FFC900]'>{t.drinks.titleAccent}</span>
         </Reveal>
       </div>
 
       <Reveal delay={200} className='mt-10 w-full sm:mt-14'>
         <div
           role='group'
-          aria-roledescription='карусель'
-          aria-label='Смаки Red Bull'
+          aria-roledescription={t.drinks.carousel}
+          aria-label={t.drinks.carouselLabel}
           aria-live='polite'
           tabIndex={0}
           onKeyDown={(e) => {
@@ -150,7 +154,7 @@ export function Drinks() {
             <button
               type='button'
               onClick={prev}
-              aria-label='Попередній смак'
+              aria-label={t.drinks.prev}
               tabIndex={canPrev ? 0 : -1}
               className={cn(
                 'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-200 hover:border-white/45 hover:bg-white/5 hover:text-white active:scale-95',
@@ -169,7 +173,7 @@ export function Drinks() {
             <button
               type='button'
               onClick={next}
-              aria-label='Наступний смак'
+              aria-label={t.drinks.next}
               tabIndex={canNext ? 0 : -1}
               className={cn(
                 'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-200 hover:border-white/45 hover:bg-white/5 hover:text-white active:scale-95',

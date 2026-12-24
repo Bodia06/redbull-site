@@ -1,11 +1,14 @@
 import { MapPin, Play } from 'lucide-react'
 
-import { fmtFull } from '@/utils/dateFormat'
+import { getDateFormats } from '@/utils/dateFormat'
+import { useI18n } from '@/i18n/I18nContext'
 import { useInView } from '@/hooks/useInView'
 import { useParallax } from '@/hooks/useParallax'
 import { useCountdown } from '@/hooks/useCountdown'
 
 export function FeaturedEvent({ e }) {
+	const { t, lang } = useI18n()
+	const { fmtFull } = getDateFormats(lang)
 	const [ref, inView] = useInView()
 	const bgRef = useParallax(0.06, 34)
 	const { parts, done } = useCountdown(e.date.getTime(), inView)
@@ -44,7 +47,7 @@ export function FeaturedEvent({ e }) {
 							/>
 						</span>
 						<span className='font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFC900] sm:text-[11px]'>
-							Головна подія туру
+							{t.events.main}
 						</span>
 					</div>
 
@@ -67,21 +70,21 @@ export function FeaturedEvent({ e }) {
 							href='https://www.redbull.com'
 							className='inline-flex items-center gap-2 rounded-full bg-[#FFC900] px-5 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#0a1240] transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:px-6 sm:py-3 sm:text-xs'
 						>
-							Купити квитки
+							{t.events.buyTickets}
 						</a>
 						<a
 							href='#media'
 							className='inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5 sm:px-5 sm:py-3 sm:text-xs'
 						>
 							<Play className='h-3.5 w-3.5 fill-current' />
-							Хайлайти
+							{t.events.highlights}
 						</a>
 					</div>
 				</div>
 
 				<div className='shrink-0'>
 					<p className='mb-2 font-sans text-[10px] uppercase tracking-[0.2em] text-white/60'>
-						{done ? 'Уже почалося' : 'До старту'}
+						{done ? t.events.started : t.events.untilStart}
 					</p>
 					<div className='flex w-full divide-x divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-[#05060f]/65 sm:w-auto'>
 						{parts.map((part) => (
